@@ -26,9 +26,13 @@
 | **Script** | Vanilla JavaScript (ES6+), `defer`, 중앙 `state` 기반 DOM 렌더링, `IntersectionObserver`, `localStorage`, `matchMedia` |
 | **API / Deploy** | GitHub REST API (`fetch`, `async/await`, `try/catch`), GitHub Pages |
 
-| 데스크톱 (라이트 모드) | 모바일 (햄버거 메뉴) | 다크 모드 |
-| --- | --- | --- |
-| ![데스크톱 라이트 모드 화면](images/screenshot-desktop.png) ⟨파일 추가 필요⟩ | ![모바일 반응형 화면](images/screenshot-mobile.png) ⟨파일 추가 필요⟩ | ![다크 모드 화면](images/screenshot-dark.png) ⟨파일 추가 필요⟩ |
+| 데스크톱 (라이트 모드 · Skills) | 모바일 (반응형 · 햄버거 메뉴) |
+| --- | --- |
+| ![데스크톱 라이트 모드 화면](images/screenshot-desktop-skills.jpg) | ![모바일 반응형 햄버거 메뉴 화면](images/screenshot-mobile.png) |
+
+| 데스크톱 (다크 모드 · GitHub API) | Contact 폼 유효성 검사 |
+| --- | --- |
+| ![다크 모드 GitHub 프로젝트 목록 화면](images/screenshot-dark.jpg) | ![Contact 폼 유효성 검사 오류 화면](images/screenshot-contact-validation.jpg) |
 
 ---
 
@@ -43,12 +47,10 @@
    git clone ⟨확인 필요: GitHub 저장소 URL⟩
    cd ⟨확인 필요: 저장소 폴더명⟩
    ```
-2. 프로필 사진 파일을 추가한다. (없으면 폴백 박스가 표시된다.)
-   - 경로: `images/profile.jpg` ⟨파일 추가 필요⟩
-3. `index.html`을 브라우저로 열거나 로컬 정적 서버로 실행한다.
+2. `index.html`을 브라우저로 열거나 로컬 정적 서버로 실행한다.
    - 방법 A: 탐색기에서 `index.html` 더블클릭
    - 방법 B: VS Code **Live Server** 확장으로 `index.html` 실행 *(권장 — 상대 경로 및 리로드 테스트 용이)*
-   - 방법 C: 로컬 HTTP 서버 실행 (`⟨확인 필요: 사용 중인 로컬 서버 도구(예: python -m http.server / npx serve) 및 포트⟩`)
+   - 프로필 이미지를 바꾸려면 `images/profile.jpg` 파일을 교체한다. (파일이 없을 경우 폴백 박스가 표시된다.)
 
 ### 3-2. 제약 조건·구문 자체 검증 명령
 
@@ -59,7 +61,7 @@ node --check js/main.js
 # 출력: (오류 없음, 종료 코드 0)
 ```
 
-> 실제 브라우저(데스크톱/모바일 뷰포트)에서의 렌더링 및 GitHub API 응답 수동 확인 결과: `⟨확인 필요: 브라우저 테스트 결과 및 테스트 브라우저 버전⟩`
+> 로컬 브라우저에서 데스크톱/모바일 뷰포트, 다크 모드 전환, GitHub API(`QWERQWER-qwer`) 저장소 9개 렌더링, 햄버거 메뉴 토글, Contact 폼 유효성 검사의 정상 동작을 스크린샷으로 확인했다. (테스트 브라우저 버전: `⟨확인 필요⟩`)
 
 ---
 
@@ -72,7 +74,7 @@ node --check js/main.js
 │   └── style.css       # CSS 변수(:root, [data-theme="dark"]), 모바일 퍼스트 반응형(768px, 1024px)
 ├── js/
 │   └── main.js         # 중앙 state 객체 기반 렌더링, 인터랙션 6종 + 보너스, 폼 검증, GitHub API 연동
-├── images/             # 프로필 사진(profile.jpg) 및 README 스크린샷 저장 폴더 (현재 비어 있음)
+├── images/             # 프로필 이미지(profile.jpg) 및 README 스크린샷 4종
 └── README.md           # 프로젝트 사용법 및 설계 기준 문서
 ```
 
@@ -168,10 +170,10 @@ node --check js/main.js
 - 필수 인터랙션 6종 (햄버거 메뉴 토글, 부드러운 스크롤, `300px` 스크롤 탑 버튼, `60px` 헤더 배경 전환, 다크 모드, `IntersectionObserver` `0.2`)
 - Contact 폼 실시간/제출 검증 (필수값, 이름 2자 이상, 이메일 정규식, 메시지 5자 이상)
 - GitHub API 4가지 상태 UI (`loading`, `success`, `error` + 403 처리 + 재시도, `empty`) 및 `escapeHtml` 기반 XSS 이스케이프
+- 프로필 이미지(`images/profile.jpg`) 및 README 동작 검증 스크린샷 4종
 
 **미구현 (한계)**
 - **Contact 폼 실제 메일/서버 전송**: 백엔드나 이메일 서비스(Formspree, EmailJS 등)가 연결되어 있지 않다. 유효성 통과 시 브라우저 화면에 접수 완료 문구만 출력하고 폼을 초기화한다.
 - **GitHub 저장소 30개 초과 페이지네이션**: GitHub API 기본값(최대 30개) 1페이지만 조회한다.
 - **프로젝트 언어/검색 필터링**: 과제 요구에 따라 의도적으로 제외했다.
-- **이미지 에셋**: `images/profile.jpg`와 README 스크린샷 3종은 아직 추가되지 않았다. (`images/` 폴더 비어 있음)
-- **실브라우저 자동 테스트 및 성능/접근성 수치 측정**: `node --check` 구문 검증과 정적 제약 조건 검사만 완료했으며, Lighthouse 점수나 모바일 실기기 테스트 수치는 아직 측정하지 않았다.
+- **자동 E2E 테스트 및 성능/접근성 수치 측정**: `node --check` 구문 검증, 정적 제약 조건 검사, 수동 브라우저 캡처 확인만 완료했으며, Lighthouse 점수나 모바일 실기기 테스트 수치는 아직 측정하지 않았다.
