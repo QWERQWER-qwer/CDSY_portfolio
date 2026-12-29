@@ -216,48 +216,6 @@ const buildProjectCardsMarkup = (repos) =>
 
 ---
 
-## 4. 보너스 과제 구현 여부 & 인터랙션 기준값
-
-### 보너스 과제 4가지 구현 현황 (정직한 구분)
-
-| 보너스 과제 | 구현 여부 | 비고 |
-| --- | :---: | --- |
-| **시스템 다크 모드 자동 감지 (`prefers-color-scheme`)** | **구현** | 최초 방문(저장값 없음) 시 OS 다크 모드 자동 적용, 수동 변경 시 `localStorage` 우선 유지 |
-| 언어별 프로젝트 필터링 버튼 | 미구현 | 별도 필터 UI 없이 깔끔한 카드 목록으로 구성 *(내부 코드에서는 `filter`로 보관·비활성 저장소 선별)* |
-| 타이핑 효과 | 미구현 | 정적 Hero 문구로 구성 |
-| 문의 폼 실제 이메일 전송 | 미구현 | 정적 사이트(GitHub Pages)로 클라이언트 검증 + 접수 완료 안내까지만 구현 |
-
-### 필수 인터랙션 6종 커스텀 기준값 (`js/app.js` 상단 상수)
-
-| 인터랙션 | 발동 기준값 | 동작 |
-| --- | --- | --- |
-| **햄버거 메뉴 토글** | `768px` 미만 `☰` 클릭 | 메뉴 열기/닫기 (`classList.toggle('active')`) |
-| **부드러운 스크롤** | 상단 메뉴 클릭 | `event.preventDefault()` 후 부드럽게 섹션 이동 |
-| **네비게이션 배경 변화** | 스크롤 **`60px`** 이상 | 헤더에 `.scrolled` 부여 (반투명 배경·구분선 표시) |
-| **스크롤 탑 버튼** | 스크롤 **`300px`** 이상 | 우측 하단 `↑` 표시, 클릭 시 최상단 부드럽게 이동 |
-| **다크 모드** | `🌙`/`☀️` 클릭 · OS 테마 | `data-theme="dark"` + `.dark-mode` 동시 토글, `localStorage` 유지 |
-| **스크롤 애니메이션** | 요소 **`0.2` (20%)** 노출 | `IntersectionObserver`로 헤더·블록·개별 카드 등장 후 `unobserve()` |
-
----
-
-## 5. 폴더 구조 · 실행 방법 · 한계
-
-### 폴더 구조 (과제 지정 파일명 매핑)
-```text
-CDSY_portfolio/
-├── index.html                                # 시맨틱 마크업 6개 섹션 (defer로 js/app.js 연결)
-├── css/
-│   └── styles.css                            # :root 변수, 다크 모드, 모바일 퍼스트(768px, 1024px)
-├── js/
-│   └── app.js                                # 상태 기반 렌더링, 이벤트 위임, API 4상태, 폼 검증
-├── images/
-│   ├── profile.jpg                           # About 프로필 이미지
-│   ├── screenshot-desktop-skills.jpg         # 데스크톱 라이트 모드 캡처
-│   ├── screenshot-mobile.png                 # 모바일 반응형 + 햄버거 메뉴 캡처
-│   ├── screenshot-dark.jpg                   # 다크 모드 + GitHub 프로젝트 캡처
-│   └── screenshot-contact-validation.jpg     # 문의 폼 오류 검사 캡처
-└── README.md                                 # 프로젝트 안내 및 발표 가이드 문서
-```
 
 ### 실행 및 검증
 ```bash
