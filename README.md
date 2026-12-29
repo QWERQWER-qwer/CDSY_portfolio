@@ -5,7 +5,6 @@
 
 - **배포 사이트 (GitHub Pages)**: [https://qwerqwer-qwer.github.io/CDSY_portfolio/](https://qwerqwer-qwer.github.io/CDSY_portfolio/)
 - **GitHub 저장소**: [https://github.com/QWERQWER-qwer/CDSY_portfolio](https://github.com/QWERQWER-qwer/CDSY_portfolio)
-- **연동 API**: `https://api.github.com/users/QWERQWER-qwer/repos`
 
 ---
 
